@@ -1,0 +1,125 @@
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -q -r requirements.txt
+.\.venv\Scripts\python.exe config.py init
+Generated per-process configuration files in .lab9.
+.\.venv\Scripts\python.exe -B demo.py
+[CLIENT] PID 21372
+[KDC] listening on 127.0.0.1:51563 PID 24768
+[SERVER] listening on 127.0.0.1:51564 PID 9236
+Requesting a session ticket for Server_Bob
+[KDC] Ticket lifetime (s) -> 300
+KDC reply verified and encrypted ticket forwarded
+Secure channel established with Server_Bob
+[CLIENT] AES-CBC + HMAC-SHA256 | envelope=ea70ff71e85b66ce | fields=['ciphertext', 'iv', 'tag', 'v'] | ciphertext_base64_chars=192
+alice WRITE Balance -> {'nonce': '88a89e22cf296c7db8059ce897ebb134', 'ok': True, 'request_id': '2c9d5eea1d04a9dc80b9cd53af3213e2', 'value': 500}
+[CLIENT] AES-CBC + HMAC-SHA256 | envelope=ea70ff71e85b66ce | fields=['ciphertext', 'iv', 'tag', 'v'] | ciphertext_base64_chars=192
+Repeat identical encrypted RPC -> {'error': 'replay', 'nonce': '88a89e22cf296c7db8059ce897ebb134', 'ok': False, 'request_id': '2c9d5eea1d04a9dc80b9cd53af3213e2'}
+reader READ -> {'ok': True, 'value': 500}
+reader WRITE 900 -> {'ok': False, 'error': 'forbidden'}
+alice READ after denial -> {'ok': True, 'value': 500}
+KDC echoed nonce -> 98202e0a2b3ec8348afa45eb03f56059
+Repeat KDC request -> peer rejected the exchange
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and write executed
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and read executed
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and read executed
+[KDC] Client authenticated and encrypted ticket issued
+[KDC] Client authenticated and encrypted ticket issued
+[KDC] Client authenticated and encrypted ticket issued
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+test_authenticated_but_invalid_pkcs7_padding (test_crypto.CryptoTests.test_authenticated_but_invalid_pkcs7_padding) ... ok
+test_channel_keys_change_with_each_handshake_nonce (test_crypto.CryptoTests.test_channel_keys_change_with_each_handshake_nonce) ... ok
+test_duplicate_json_fields_are_refused (test_crypto.CryptoTests.test_duplicate_json_fields_are_refused) ... ok
+test_empty_payload (test_crypto.CryptoTests.test_empty_payload) ... ok
+test_fresh_iv_on_each_encryption (test_crypto.CryptoTests.test_fresh_iv_on_each_encryption) ... ok
+test_large_payload (test_crypto.CryptoTests.test_large_payload) ... ok
+test_modified_ciphertext (test_crypto.CryptoTests.test_modified_ciphertext) ... ok
+test_modified_iv (test_crypto.CryptoTests.test_modified_iv) ... ok
+test_purpose_and_version_are_bound (test_crypto.CryptoTests.test_purpose_and_version_are_bound) ... ok
+test_short_payload (test_crypto.CryptoTests.test_short_payload) ... ok
+test_special_characters (test_crypto.CryptoTests.test_special_characters) ... ok
+test_truncated_ciphertext (test_crypto.CryptoTests.test_truncated_ciphertext) ... ok
+test_unicode_payload (test_crypto.CryptoTests.test_unicode_payload) ... ok
+test_wrong_hmac_rejected_before_decryption (test_crypto.CryptoTests.test_wrong_hmac_rejected_before_decryption) ... ok
+test_wrong_session_key (test_crypto.CryptoTests.test_wrong_session_key) ... ok
+test_abrupt_resource_restart_preserves_replay_state (test_integration.IntegrationTests.test_abrupt_resource_restart_preserves_replay_state) ... ok
+test_cli_write_then_read_with_three_independent_processes (test_integration.IntegrationTests.test_cli_write_then_read_with_three_independent_processes) ... ok
+test_client_disconnect_during_authenticated_frame (test_integration.IntegrationTests.test_client_disconnect_during_authenticated_frame) ... ok
+test_concurrent_clients_receive_distinct_session_keys_and_write (test_integration.IntegrationTests.test_concurrent_clients_receive_distinct_session_keys_and_write) ... ok
+test_exact_ciphertext_replay_on_same_connection (test_integration.IntegrationTests.test_exact_ciphertext_replay_on_same_connection) ... ok
+test_expired_authenticated_ticket_over_tcp (test_integration.IntegrationTests.test_expired_authenticated_ticket_over_tcp) ... ok
+test_invalid_params_do_not_consume_request_identifiers (test_integration.IntegrationTests.test_invalid_params_do_not_consume_request_identifiers) ... ok
+test_invalid_rpc_nonce_does_not_write (test_integration.IntegrationTests.test_invalid_rpc_nonce_does_not_write) ... ok
+test_kdc_accepts_one_of_two_concurrent_duplicate_requests (test_integration.IntegrationTests.test_kdc_accepts_one_of_two_concurrent_duplicate_requests) ... ok
+test_kdc_creates_default_database_on_first_start (test_integration.IntegrationTests.test_kdc_creates_default_database_on_first_start) ... ok
+test_kdc_disconnect_without_reply (test_integration.IntegrationTests.test_kdc_disconnect_without_reply) ... ok
+test_kdc_rejects_same_request_after_abrupt_restart_with_existing_database (test_integration.IntegrationTests.test_kdc_rejects_same_request_after_abrupt_restart_with_existing_database) ... ok
+test_kdc_shutdown_fails_new_request_but_existing_rpc_works (test_integration.IntegrationTests.test_kdc_shutdown_fails_new_request_but_existing_rpc_works) ... ok
+test_kdc_timeout_when_connected_peer_is_silent (test_integration.IntegrationTests.test_kdc_timeout_when_connected_peer_is_silent) ... ok
+test_malformed_json_frame (test_integration.IntegrationTests.test_malformed_json_frame) ... ok
+test_missing_hmac_does_not_execute_or_reserve_request (test_integration.IntegrationTests.test_missing_hmac_does_not_execute_or_reserve_request) ... ok
+test_missing_read_still_commits_replay_record (test_integration.IntegrationTests.test_missing_read_still_commits_replay_record) ... ok
+test_modified_ciphertext_with_known_request_id_is_rejected (test_integration.IntegrationTests.test_modified_ciphertext_with_known_request_id_is_rejected) ... ok
+test_nonce_and_request_id_replay_across_connections (test_integration.IntegrationTests.test_nonce_and_request_id_replay_across_connections) ... ok
+test_oversized_frame_rejected_without_disrupting_service (test_integration.IntegrationTests.test_oversized_frame_rejected_without_disrupting_service) ... ok
+test_read_and_write_over_same_channel (test_integration.IntegrationTests.test_read_and_write_over_same_channel) ... ok
+test_read_missing_key (test_integration.IntegrationTests.test_read_missing_key) ... ok
+test_read_only_client_cannot_write (test_integration.IntegrationTests.test_read_only_client_cannot_write) ... ok
+test_registered_client_with_wrong_key_never_gets_ticket (test_integration.IntegrationTests.test_registered_client_with_wrong_key_never_gets_ticket) ... ok
+test_resource_rejects_self_reported_writer_identity (test_integration.IntegrationTests.test_resource_rejects_self_reported_writer_identity) ... ok
+test_rpc_without_authentication (test_integration.IntegrationTests.test_rpc_without_authentication) ... ok
+test_same_request_concurrently_on_distinct_connections (test_integration.IntegrationTests.test_same_request_concurrently_on_distinct_connections) ... ok
+test_ticket_signed_only_with_client_key_is_rejected (test_integration.IntegrationTests.test_ticket_signed_only_with_client_key_is_rejected) ... ok
+test_unregistered_client_with_well_formed_identity_never_gets_ticket (test_integration.IntegrationTests.test_unregistered_client_with_well_formed_identity_never_gets_ticket) ... ok
+test_valid_ticket_wrong_session_key_over_tcp (test_integration.IntegrationTests.test_valid_ticket_wrong_session_key_over_tcp) ... ok
+test_wire_replay_rejected_on_fresh_channel (test_integration.IntegrationTests.test_wire_replay_rejected_on_fresh_channel) ... ok
+test_wrong_server_challenge_response (test_integration.IntegrationTests.test_wrong_server_challenge_response) ... ok
+test_client_and_resource_receive_same_session_key (test_kdc.KDCTests.test_client_and_resource_receive_same_session_key) ... ok
+test_default_capacity_preserves_live_records_and_recovers_after_expiry (test_kdc.KDCTests.test_default_capacity_preserves_live_records_and_recovers_after_expiry) ... ok
+test_distinct_nonces_from_same_client_are_recorded (test_kdc.KDCTests.test_distinct_nonces_from_same_client_are_recorded) ... ok
+test_duplicate_kdc_nonce_concurrently_accepted_only_once (test_kdc.KDCTests.test_duplicate_kdc_nonce_concurrently_accepted_only_once) ... ok
+test_expired_kdc_message_is_rejected_after_cache_cleanup (test_kdc.KDCTests.test_expired_kdc_message_is_rejected_after_cache_cleanup) ... ok
+test_expired_ticket (test_kdc.KDCTests.test_expired_ticket) ... ok
+test_expiry_cleanup_keeps_unexpired_nonce (test_kdc.KDCTests.test_expiry_cleanup_keeps_unexpired_nonce) ... ok
+test_invalid_authentication_does_not_consume_nonce (test_kdc.KDCTests.test_invalid_authentication_does_not_consume_nonce) ... ok
+test_invalid_kdc_nonce (test_kdc.KDCTests.test_invalid_kdc_nonce) ... ok
+test_kdc_cache_is_bounded_and_does_not_evict_live_nonces (test_kdc.KDCTests.test_kdc_cache_is_bounded_and_does_not_evict_live_nonces) ... ok
+test_malformed_ticket (test_kdc.KDCTests.test_malformed_ticket) ... ok
+test_missing_outer_and_inner_fields (test_kdc.KDCTests.test_missing_outer_and_inner_fields) ... ok
+test_modified_ticket (test_kdc.KDCTests.test_modified_ticket) ... ok
+test_read_only_database_rejects_before_generating_ticket (test_kdc.KDCTests.test_read_only_database_rejects_before_generating_ticket) ... ok
+test_same_nonce_from_two_authenticated_clients (test_kdc.KDCTests.test_same_nonce_from_two_authenticated_clients) ... ok
+test_session_key_is_not_a_plaintext_response_field (test_kdc.KDCTests.test_session_key_is_not_a_plaintext_response_field) ... ok
+test_signed_ticket_with_malformed_identity (test_kdc.KDCTests.test_signed_ticket_with_malformed_identity) ... ok
+test_signed_ticket_with_wrong_audience (test_kdc.KDCTests.test_signed_ticket_with_wrong_audience) ... ok
+test_sqlite_insert_error_rolls_back_cleanup_and_rejects_ticket (test_kdc.KDCTests.test_sqlite_insert_error_rolls_back_cleanup_and_rejects_ticket) ... ok
+test_ticket_timestamp_bounds (test_kdc.KDCTests.test_ticket_timestamp_bounds) ... ok
+test_two_connections_to_same_db_admit_only_one_request (test_kdc.KDCTests.test_two_connections_to_same_db_admit_only_one_request) ... ok
+test_unknown_client_and_server (test_kdc.KDCTests.test_unknown_client_and_server) ... ok
+test_capacity_refuses_fresh_work_without_evicting_live_entries (test_replay.ReplayTests.test_capacity_refuses_fresh_work_without_evicting_live_entries) ... ok
+test_exact_duplicate (test_replay.ReplayTests.test_exact_duplicate) ... ok
+test_expired_cache_entry_old_ticket_still_invalid (test_replay.ReplayTests.test_expired_cache_entry_old_ticket_still_invalid) ... ok
+test_fresh_random_nonces_are_accepted (test_replay.ReplayTests.test_fresh_random_nonces_are_accepted) ... ok
+test_nonce_scope_is_per_client (test_replay.ReplayTests.test_nonce_scope_is_per_client) ... ok
+test_replay_and_resource_write_persist_after_reopen (test_replay.ReplayTests.test_replay_and_resource_write_persist_after_reopen) ... ok
+test_same_id_with_different_nonce (test_replay.ReplayTests.test_same_id_with_different_nonce) ... ok
+test_same_nonce_with_different_payload_and_id (test_replay.ReplayTests.test_same_nonce_with_different_payload_and_id) ... ok
+test_same_request_from_two_threads_accepted_once (test_replay.ReplayTests.test_same_request_from_two_threads_accepted_once) ... ok
+test_storage_error_rolls_back_replay_registration (test_replay.ReplayTests.test_storage_error_rolls_back_replay_registration) ... ok
+test_fragmented_header_and_payload (test_secure_rpc.FramingTests.test_fragmented_header_and_payload) ... ok
+test_invalid_json (test_secure_rpc.FramingTests.test_invalid_json) ... ok
+test_oversized_frame_is_rejected_without_reading_body (test_secure_rpc.FramingTests.test_oversized_frame_is_rejected_without_reading_body) ... ok
+test_oversized_outgoing_frame_is_rejected (test_secure_rpc.FramingTests.test_oversized_outgoing_frame_is_rejected) ... ok
+test_peer_disconnect_between_messages (test_secure_rpc.FramingTests.test_peer_disconnect_between_messages) ... ok
+test_timeout_with_incomplete_frame (test_secure_rpc.FramingTests.test_timeout_with_incomplete_frame) ... ok
+test_truncated_frame (test_secure_rpc.FramingTests.test_truncated_frame) ... ok
+test_two_messages_in_one_tcp_stream (test_secure_rpc.FramingTests.test_two_messages_in_one_tcp_stream) ... ok
+test_wrong_json_shape (test_secure_rpc.FramingTests.test_wrong_json_shape) ... ok
+test_zero_length_frame (test_secure_rpc.FramingTests.test_zero_length_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 89 tests in 8.868s
+
+OK

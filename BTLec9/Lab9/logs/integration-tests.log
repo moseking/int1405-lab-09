@@ -1,0 +1,37 @@
+test_abrupt_resource_restart_preserves_replay_state (test_integration.IntegrationTests.test_abrupt_resource_restart_preserves_replay_state) ... ok
+test_cli_write_then_read_with_three_independent_processes (test_integration.IntegrationTests.test_cli_write_then_read_with_three_independent_processes) ... ok
+test_client_disconnect_during_authenticated_frame (test_integration.IntegrationTests.test_client_disconnect_during_authenticated_frame) ... ok
+test_concurrent_clients_receive_distinct_session_keys_and_write (test_integration.IntegrationTests.test_concurrent_clients_receive_distinct_session_keys_and_write) ... ok
+test_exact_ciphertext_replay_on_same_connection (test_integration.IntegrationTests.test_exact_ciphertext_replay_on_same_connection) ... ok
+test_expired_authenticated_ticket_over_tcp (test_integration.IntegrationTests.test_expired_authenticated_ticket_over_tcp) ... ok
+test_invalid_params_do_not_consume_request_identifiers (test_integration.IntegrationTests.test_invalid_params_do_not_consume_request_identifiers) ... ok
+test_invalid_rpc_nonce_does_not_write (test_integration.IntegrationTests.test_invalid_rpc_nonce_does_not_write) ... ok
+test_kdc_accepts_one_of_two_concurrent_duplicate_requests (test_integration.IntegrationTests.test_kdc_accepts_one_of_two_concurrent_duplicate_requests) ... ok
+test_kdc_creates_default_database_on_first_start (test_integration.IntegrationTests.test_kdc_creates_default_database_on_first_start) ... ok
+test_kdc_disconnect_without_reply (test_integration.IntegrationTests.test_kdc_disconnect_without_reply) ... ok
+test_kdc_rejects_same_request_after_abrupt_restart_with_existing_database (test_integration.IntegrationTests.test_kdc_rejects_same_request_after_abrupt_restart_with_existing_database) ... ok
+test_kdc_shutdown_fails_new_request_but_existing_rpc_works (test_integration.IntegrationTests.test_kdc_shutdown_fails_new_request_but_existing_rpc_works) ... ok
+test_kdc_timeout_when_connected_peer_is_silent (test_integration.IntegrationTests.test_kdc_timeout_when_connected_peer_is_silent) ... ok
+test_malformed_json_frame (test_integration.IntegrationTests.test_malformed_json_frame) ... ok
+test_missing_hmac_does_not_execute_or_reserve_request (test_integration.IntegrationTests.test_missing_hmac_does_not_execute_or_reserve_request) ... ok
+test_missing_read_still_commits_replay_record (test_integration.IntegrationTests.test_missing_read_still_commits_replay_record) ... ok
+test_modified_ciphertext_with_known_request_id_is_rejected (test_integration.IntegrationTests.test_modified_ciphertext_with_known_request_id_is_rejected) ... ok
+test_nonce_and_request_id_replay_across_connections (test_integration.IntegrationTests.test_nonce_and_request_id_replay_across_connections) ... ok
+test_oversized_frame_rejected_without_disrupting_service (test_integration.IntegrationTests.test_oversized_frame_rejected_without_disrupting_service) ... ok
+test_read_and_write_over_same_channel (test_integration.IntegrationTests.test_read_and_write_over_same_channel) ... ok
+test_read_missing_key (test_integration.IntegrationTests.test_read_missing_key) ... ok
+test_read_only_client_cannot_write (test_integration.IntegrationTests.test_read_only_client_cannot_write) ... ok
+test_registered_client_with_wrong_key_never_gets_ticket (test_integration.IntegrationTests.test_registered_client_with_wrong_key_never_gets_ticket) ... ok
+test_resource_rejects_self_reported_writer_identity (test_integration.IntegrationTests.test_resource_rejects_self_reported_writer_identity) ... ok
+test_rpc_without_authentication (test_integration.IntegrationTests.test_rpc_without_authentication) ... ok
+test_same_request_concurrently_on_distinct_connections (test_integration.IntegrationTests.test_same_request_concurrently_on_distinct_connections) ... ok
+test_ticket_signed_only_with_client_key_is_rejected (test_integration.IntegrationTests.test_ticket_signed_only_with_client_key_is_rejected) ... ok
+test_unregistered_client_with_well_formed_identity_never_gets_ticket (test_integration.IntegrationTests.test_unregistered_client_with_well_formed_identity_never_gets_ticket) ... ok
+test_valid_ticket_wrong_session_key_over_tcp (test_integration.IntegrationTests.test_valid_ticket_wrong_session_key_over_tcp) ... ok
+test_wire_replay_rejected_on_fresh_channel (test_integration.IntegrationTests.test_wire_replay_rejected_on_fresh_channel) ... ok
+test_wrong_server_challenge_response (test_integration.IntegrationTests.test_wrong_server_challenge_response) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 9.415s
+
+OK

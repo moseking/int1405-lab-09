@@ -1,0 +1,23 @@
+[CLIENT] PID 25020
+[KDC] listening on 127.0.0.1:63853 PID 19256
+[SERVER] listening on 127.0.0.1:63854 PID 20604
+Requesting a session ticket for Server_Bob
+[KDC] Ticket lifetime (s) -> 300
+KDC reply verified and encrypted ticket forwarded
+Secure channel established with Server_Bob
+alice WRITE Balance -> {'nonce': '4102075abb0bf9cfd65be6f4d0702f73', 'ok': True, 'request_id': '7c84874ac5ac5ef2dc6fb8f0b7f3f1b7', 'value': 500}
+Repeat identical encrypted RPC -> {'error': 'replay', 'nonce': '4102075abb0bf9cfd65be6f4d0702f73', 'ok': False, 'request_id': '7c84874ac5ac5ef2dc6fb8f0b7f3f1b7'}
+reader READ -> {'ok': True, 'value': 500}
+reader WRITE 900 -> {'ok': False, 'error': 'forbidden'}
+alice READ after denial -> {'ok': True, 'value': 500}
+KDC echoed nonce -> 57c3152e012d7427ddaa88da81856a09
+Repeat KDC request -> peer rejected the exchange
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and write executed
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and read executed
+[SERVER] Ticket verified and nonce challenge completed
+[SERVER] HMAC verified and read executed
+[KDC] Client authenticated and encrypted ticket issued
+[KDC] Client authenticated and encrypted ticket issued
+[KDC] Client authenticated and encrypted ticket issued
