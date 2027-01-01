@@ -1,6 +1,6 @@
 # INT1405 · Chương 09 — Secure RPC & KDC Authentication Proxy Simulator
 
-[Bài tập lý thuyết](BTLec9/Lect9_BTLyThuyet.docx) · [Mã nguồn](BTLec9/Lab9/) · [Lab Report](BTLec9/reports/Lecture09_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec9/README.md) · [Vết demo](BTLec9/verification/demo.log) · [Ảnh chạy](BTLec9/verification/powershell.png)
+[Bài tập lý thuyết](BTLec9/Lect9_BTLyThuyet.docx) · [Mã nguồn](BTLec9/Lab9/) · [Lab Report](BTLec9/reports/Lecture09_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec9/README.md) · [Vết demo](BTLec9/verification/demo.log) · [Xem 6 ảnh](#minh-chứng-thực-nghiệm)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -55,14 +55,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B demo.py
 ~~~
 
-### Chạy demo trên PowerShell
-
-Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
-
-![Cấp ticket, từ chối phát lại và kiểm tra quyền ghi trên PowerShell](BTLec9/verification/powershell.png)
-
-Client nhận ticket, gửi RPC và thử phát lại cùng bản mã. Máy chủ từ chối lần lặp và phân biệt quyền đọc với quyền ghi.
-
 ### Kiểm thử
 
 ~~~powershell
@@ -83,3 +75,37 @@ Bộ kiểm thử có **89/89 ca đạt**. [Nhật ký kiểm thử](BTLec9/veri
 ### Giới hạn
 
 Chống phát lại sau khởi động lại phụ thuộc vào đúng tệp SQLite, đồng hồ và hạn hiệu lực. Demo tạo kho mới mỗi lần. Mô hình dùng khóa cấp trước trên loopback và chưa có forward secrecy cho phiên.
+
+### Minh chứng thực nghiệm
+
+Trong ảnh PowerShell, lệnh `python` sử dụng trình thông dịch của môi trường ảo đã cài ở bước trên.
+
+#### Thiết lập kênh RPC
+
+![Ba tiến trình RPC](BTLec9/verification/powershell.png)
+
+**Hình 1.** PowerShell hiển thị Client, KDC và Resource Server cùng thông tin gói RPC dùng AES-CBC và HMAC-SHA256.
+
+![Xác thực với KDC](BTLec9/Lab9/screenshots/kdc-ticket.png)
+
+**Hình 2.** Client kiểm tra phản hồi của KDC rồi chuyển ticket có thời hạn 300 giây cho Server_Bob.
+
+#### Phân quyền và chống phát lại
+
+![Phân quyền đọc và ghi](BTLec9/Lab9/screenshots/secure-rpc.png)
+
+**Hình 3.** alice ghi 500. reader đọc được 500 nhưng không thể ghi 900. Lần đọc sau vẫn trả 500.
+
+![Từ chối phát lại](BTLec9/Lab9/screenshots/replay-protection.png)
+
+**Hình 4.** Máy chủ nhận lần ghi đầu tiên và trả lỗi replay khi cùng gói RPC được gửi lại.
+
+![Đối chiếu nhật ký xác thực](BTLec9/verification/trace.png)
+
+**Hình 5.** Máy chủ kiểm tra ticket, thử thách nonce và HMAC trước khi thực hiện lệnh được phép.
+
+#### Kiểm thử tự động
+
+![Kiểm thử bảo mật RPC](BTLec9/Lab9/screenshots/test-results.png)
+
+**Hình 6.** Cả 57 ca đơn vị và 32 ca tích hợp đều đạt.
