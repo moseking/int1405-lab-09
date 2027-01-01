@@ -1,6 +1,6 @@
 # INT1405 · Chương 09 — Secure RPC & KDC Authentication Proxy Simulator
 
-[Mã nguồn](BTLec9/Lab9/) · [Thuyết minh Word](BTLec9/reports/Lecture09_Thuyet_Minh_Lab.docx) · [Hướng dẫn chi tiết](BTLec9/README.md) · [Vết demo](BTLec9/verification/demo.log) · [Ảnh chạy](BTLec9/verification/powershell.png)
+[Bài tập lý thuyết](BTLec9/Lect9_BTLyThuyet.docx) · [Mã nguồn](BTLec9/Lab9/) · [Lab Report](BTLec9/reports/Lecture09_Lab_Report.docx) · [Hướng dẫn chi tiết](BTLec9/README.md) · [Vết demo](BTLec9/verification/demo.log) · [Ảnh chạy](BTLec9/verification/powershell.png)
 
 ## A. Thông tin học phần và sinh viên
 
@@ -55,9 +55,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -B demo.py
 ~~~
 
-### Ảnh chụp màn hình khi chạy
+### Chạy demo trên PowerShell
 
-![Kết quả chạy chương 09 trên PowerShell](BTLec9/verification/powershell.png)
+Trong phiên PowerShell ở ảnh dưới, `python` trỏ tới trình thông dịch của môi trường ảo. Các lệnh phía trên dùng đường dẫn đầy đủ tới trình thông dịch này.
+
+![Cấp ticket, từ chối phát lại và kiểm tra quyền ghi trên PowerShell](BTLec9/verification/powershell.png)
 
 Client nhận ticket, gửi RPC và thử phát lại cùng bản mã. Máy chủ từ chối lần lặp và phân biệt quyền đọc với quyền ghi.
 

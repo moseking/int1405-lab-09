@@ -2,7 +2,7 @@
 
 **Midterm · Lab 09**
 
-[Thuyết minh theo rubric](reports/Lecture09_Thuyet_Minh_Lab.docx) · [Vết chạy](verification/demo.log) · [Ảnh log](verification/trace.png)
+[Lab Report theo rubric](reports/Lecture09_Lab_Report.docx) · [Vết chạy](verification/demo.log) · [Ảnh PowerShell](verification/powershell.png)
 
 Thiết lập phiên giữa Client và Server_Bob qua trung tâm phân phối khóa KDC. Kiểm tra quy trình cấp ticket, bảo vệ nội dung Read và Write, từ chối yêu cầu phát lại và giới hạn thao tác theo danh tính.
 
@@ -39,4 +39,4 @@ Các ví dụ bên dưới dùng cửa sổ PowerShell mới tại thư mục đ
 
 - [Lý thuyết](Lecture09_LyThuyet.docx) có câu hỏi PKI và các ví dụ tính toán.
 - [Bốn bài tính](Lect9_BTLyThuyet.docx) tách riêng bài tập ở slide 37–38.
-- [Thuyết minh Lab](reports/Lecture09_Thuyet_Minh_Lab.docx) đối chiếu bốn tiêu chí với [kết quả chạy](Lab9/logs/) và [ảnh chụp](Lab9/screenshots/).
+- [Lab Report](reports/Lecture09_Lab_Report.docx) đối chiếu bốn tiêu chí với [kết quả chạy](Lab9/logs/) và [ảnh chụp](Lab9/screenshots/).

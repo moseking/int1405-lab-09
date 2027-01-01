@@ -8,7 +8,7 @@ Bài thực hành INT1405 theo trang 45–46 của PDF Lecture 09. KDC, Client v
 BTLec9/
 ├── README.md
 ├── Lect9_BTLyThuyet.docx
-├── reports/Lecture09_Thuyet_Minh_Lab.docx
+├── reports/Lecture09_Lab_Report.docx
 ├── Lecture09_LyThuyet.docx
 └── Lab9/
     ├── kdc_server.py
